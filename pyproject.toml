@@ -5,13 +5,44 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "steeringlab"
 version = "0.1.0"
-description = "Small, reproducible experiments in representation steering"
-requires-python = ">=3.12"
+description = "Modality-general framework for mechanistic representation steering, calibration geometry, and safety/capability auditing."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Yiyuan Li", email = "yiyuan_li1@brown.edu" },
+]
+keywords = [
+    "mechanistic-interpretability",
+    "representation-engineering",
+    "activation-steering",
+    "calibration-geometry",
+    "multimodal-safety",
+    "evaluation",
+]
 dependencies = [
     "numpy>=1.26",
     "torch>=2.4",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+ignore = ["E501"]
